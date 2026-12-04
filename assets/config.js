@@ -11,7 +11,7 @@ window.UPC_CONFIG = {
   //    - Google Apps Script (ghi vào Google Sheet): "https://script.google.com/macros/s/XXXX/exec"
   //    - Webhook bất kỳ nhận JSON (Make, Zapier, n8n, endpoint WooCommerce riêng…)
   //    Để trống "" → form chạy chế độ DEMO (không gửi đi đâu, chỉ hiện thông báo).
-  FORM_ENDPOINT: "",
+  FORM_ENDPOINT: "https://formspree.io/f/xgaywdkz",
 
   // 3) Website WooCommerce thật
   SHOP_URL: "https://upcraft.top",
