@@ -13,10 +13,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="https://upcraft.top/wp-content/uploads/2026/10/ANH-SAN-PHAM-TAI-CHE-9-768x768.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=section-nav-1">
 </head>
 <body>
 <a class="skip" href="#chot-don">Bỏ qua, tới form chốt đơn</a>
+
+<nav class="section-nav" aria-label="Điều hướng landing page">
+  <div class="section-nav-inner">
+    <div class="section-location" aria-hidden="true"><span>Đang xem</span><strong id="currentSection">Tổng quan</strong></div>
+    <div class="section-links">
+      <a href="#top" aria-current="location">Tổng quan</a>
+      <a href="#san-pham">Sản phẩm</a>
+      <a href="#kit-diy">Kit DIY</a>
+      <a href="#green-points">Green Points</a>
+      <a href="#huong-dan">Hướng dẫn mua</a>
+      <a href="#chot-don">Chốt đơn</a>
+      <a href="#faq">Hỏi đáp</a>
+    </div>
+  </div>
+</nav>
 
 <!-- =================== HERO: PRODUCT SHOWCASE =================== -->
 <section class="hero-frame" id="top" aria-roledescription="carousel" aria-label="Sản phẩm nổi bật">
@@ -28,12 +43,6 @@
         <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 22c0-5 4-9 9-9h3l-3-3m3 3-3 3M28 18c0 5-4 9-9 9h-3l3 3m-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>UpCraft<b>HUB</b></span>
       </a>
-      <nav class="pill-nav" aria-label="Điều hướng chính">
-        <a href="#san-pham" class="is-active">Sản phẩm</a>
-        <a href="#kit-diy">Kit DIY</a>
-        <a href="#green-points">Green Points</a>
-        <a href="#chot-don">Chốt đơn</a>
-      </nav>
       <div class="top-actions">
         <button class="icon-btn" id="wishBtn" aria-pressed="false" aria-label="Yêu thích sản phẩm đang xem">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2 0 3.3 1.1 4 2.3h3.2C14.3 6.1 15.6 5 17.6 5 21 5 22.7 8.4 21.2 11.4 19 15.6 12 20 12 20z"/></svg>
@@ -83,17 +92,9 @@
 </section>
 
 <main>
-  <!-- marquee -->
-  <section class="marquee" data-bg="#151a0c" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Re-craft the Waste ✺ Re-shape the Future ✺ Đồ cũ được làm mới ✺ Phong cách thì mới tinh ✺ </span>
-      <span>Re-craft the Waste ✺ Re-shape the Future ✺ Đồ cũ được làm mới ✺ Phong cách thì mới tinh ✺ </span>
-    </div>
-  </section>
-
   <!-- stats -->
-  <section class="stats sec" data-bg="#151a0c" aria-label="UpCraft Hub bằng con số">
-    <div class="giant parallax" data-speed="-0.25" aria-hidden="true">UPCYCLE</div>
+  <section class="stats sec" aria-labelledby="statsTitle">
+    <h2 class="stats-title" id="statsTitle">UpCraft Hub qua những con số</h2>
     <div class="stat-grid">
       <div class="stat"><b class="count" data-to="41">41</b><span>sản phẩm upcycle</span></div>
       <div class="stat"><b class="count" data-to="9">9</b><span>loại vật liệu được tái sinh</span></div>
@@ -103,43 +104,30 @@
   </section>
 
   <!-- products -->
-  <section class="sec products" id="san-pham" data-bg="#efe9dc" data-ink="dark">
+  <section class="sec products" id="san-pham" data-ink="dark" aria-labelledby="productsTitle">
     <div class="sec-head">
       <p class="kicker">Bộ sưu tập nổi bật</p>
-      <h2 class="big">Mỗi món một<br><em>câu chuyện tái sinh.</em></h2>
+      <h2 class="big" id="productsTitle">Sản phẩm upcycle</h2>
+      <p class="lead">Balo, túi tote và đồ trang trí được làm mới từ vật liệu tái chế.</p>
     </div>
     <div class="cards" id="productCards"></div>
   </section>
 
   <!-- kits -->
-  <section class="sec kits" id="kit-diy" data-bg="#f3d34a" data-ink="dark">
-    <div class="giant parallax outline" data-speed="0.2" aria-hidden="true">DIY KIT</div>
+  <section class="sec kits" id="kit-diy" data-ink="dark" aria-labelledby="kitsTitle">
     <div class="sec-head">
       <p class="kicker">Tự tay làm – tự tay xanh</p>
-      <h2 class="big">Kit DIY<br><em>cho cuối tuần chill.</em></h2>
+      <h2 class="big" id="kitsTitle">Bộ Kit DIY</h2>
       <p class="lead">Bộ nguyên liệu tái chế đóng gói sẵn. Chọn kit, mở hộp và bắt tay vào làm.</p>
     </div>
     <div class="cards three" id="kitCards"></div>
   </section>
 
-  <!-- steps -->
-  <section class="sec steps" data-bg="#1d3b2a" aria-labelledby="stepsTitle">
-    <div class="sec-head">
-      <p class="kicker">Mua trong 60 giây</p>
-      <h2 class="big" id="stepsTitle">3 bước<br><em>là xong.</em></h2>
-    </div>
-    <ol class="step-list">
-      <li><b>01</b><h3>Chọn món bạn thích</h3><p>Chọn sản phẩm, màu và số lượng ngay trên trang này.</p></li>
-      <li><b>02</b><h3>Điền 1 form duy nhất</h3><p>Họ tên, số điện thoại, địa chỉ. Không cần tạo tài khoản.</p></li>
-      <li><b>03</b><h3>Nhận hàng &amp; thanh toán</h3><p>Trả tiền khi nhận (COD) hoặc quét mã QR. Giao toàn quốc.</p></li>
-    </ol>
-  </section>
-
   <!-- green points -->
-  <section class="sec gp" id="green-points" data-bg="#c9f04f" data-ink="dark" aria-labelledby="gpTitle">
+  <section class="sec gp" id="green-points" data-ink="dark" aria-labelledby="gpTitle">
     <div class="sec-head">
       <p class="kicker">Chương trình thành viên</p>
-      <h2 class="big" id="gpTitle">Green Points<br><em>đổi điểm lấy deal.</em></h2>
+      <h2 class="big" id="gpTitle">Green Points</h2>
       <p class="lead">Tạo tài khoản trên upcraft.top để tích 10 Green Points cho mỗi 100.000đ (cộng khi đơn giao thành công), rồi đổi voucher:</p>
     </div>
     <div class="gp-grid">
@@ -150,20 +138,31 @@
     <p class="fine">Voucher có hạn 30 ngày kể từ lúc đổi, mỗi đơn dùng 1 voucher. <a href="https://upcraft.top/index.php/green-points/" target="_blank" rel="noopener">Xem đầy đủ quy tắc ›</a></p>
   </section>
 
-  <!-- promises -->
-  <section class="sec promise" data-bg="#efe9dc" data-ink="dark" aria-label="Cam kết">
+  <!-- steps -->
+  <section class="sec steps" id="huong-dan" aria-labelledby="stepsTitle">
+    <div class="sec-head">
+      <p class="kicker">Mua hàng trên UpCraft</p>
+      <h2 class="big" id="stepsTitle">Hướng dẫn mua hàng</h2>
+    </div>
+    <ol class="step-list">
+      <li><b>01</b><h3>Chọn món bạn thích</h3><p>Chọn sản phẩm, màu và số lượng ngay trên trang này.</p></li>
+      <li><b>02</b><h3>Điền 1 form duy nhất</h3><p>Họ tên, số điện thoại, địa chỉ. Không cần tạo tài khoản.</p></li>
+      <li><b>03</b><h3>Nhận hàng &amp; thanh toán</h3><p>Trả tiền khi nhận (COD) hoặc quét mã QR. Giao toàn quốc.</p></li>
+    </ol>
+    <h3 class="guide-title">Giao hàng, đổi trả và thanh toán</h3>
     <div class="promise-grid">
-      <div><span class="pi" aria-hidden="true">🚚</span><h3>Giao toàn quốc</h3><p>Nội thành TP.HCM từ 30.000đ (1–2 ngày) hoặc hỏa tốc trong ngày 40.000đ. Tỉnh khác 45.000đ.</p></div>
-      <div><span class="pi" aria-hidden="true">↺</span><h3>Đổi trả 7 ngày</h3><p>Gửi hàng hoàn về 279 Nguyễn Tri Phương, P. Diên Hồng, Q.10, TP.HCM.</p></div>
-      <div><span class="pi" aria-hidden="true">₫</span><h3>COD hoặc QR</h3><p>Thanh toán khi nhận hàng hoặc chuyển khoản bằng mã QR.</p></div>
+      <div><span class="pi" aria-hidden="true">🚚</span><h4>Giao toàn quốc</h4><p>Nội thành TP.HCM từ 30.000đ (1–2 ngày) hoặc hỏa tốc trong ngày 40.000đ. Tỉnh khác 45.000đ.</p></div>
+      <div><span class="pi" aria-hidden="true">↺</span><h4>Đổi trả 7 ngày</h4><p>Gửi hàng hoàn về 279 Nguyễn Tri Phương, P. Diên Hồng, Q.10, TP.HCM.</p></div>
+      <div><span class="pi" aria-hidden="true">₫</span><h4>COD hoặc QR</h4><p>Thanh toán khi nhận hàng hoặc chuyển khoản bằng mã QR.</p></div>
     </div>
   </section>
 
   <!-- ============ ONE PAGE CHECKOUT ============ -->
-  <section class="sec checkout" id="chot-don" data-bg="#151a0c" aria-labelledby="coTitle" data-clarity-region="checkout">
+  <section class="sec checkout" id="chot-don" aria-labelledby="coTitle" data-clarity-region="checkout">
     <div class="sec-head">
       <p class="kicker">One Page Checkout</p>
-      <h2 class="big" id="coTitle">Chốt đơn<br><em>trong 1 bước.</em></h2>
+      <h2 class="big" id="coTitle">Chốt đơn trên một trang</h2>
+      <p class="lead">Chọn sản phẩm, điền thông tin nhận hàng và kiểm tra tổng đơn tại đây.</p>
     </div>
     <form class="co" id="coForm" data-clarity-mask="true" novalidate>
       <fieldset class="co-items">
@@ -217,8 +216,8 @@
   </section>
 
   <!-- FAQ -->
-  <section class="sec faq" id="faq" data-bg="#efe9dc" data-ink="dark" aria-labelledby="faqTitle">
-    <div class="sec-head"><p class="kicker">Hỏi nhanh – đáp gọn</p><h2 class="big" id="faqTitle">FAQ</h2></div>
+  <section class="sec faq" id="faq" data-ink="dark" aria-labelledby="faqTitle">
+    <div class="sec-head"><h2 class="big" id="faqTitle">Câu hỏi thường gặp</h2></div>
     <div class="faq-list">
       <details><summary>Bao lâu thì nhận được hàng?</summary><p>Nội thành TP.HCM: giao tiêu chuẩn 1–2 ngày (30.000đ) hoặc hỏa tốc trong ngày (40.000đ). Các tỉnh/thành khác: phí 45.000đ, giao toàn quốc.</p></details>
       <details><summary>Có được đổi trả không?</summary><p>Có. Bạn được đổi trả trong 7 ngày theo <a href="https://upcraft.top/index.php/chinh-sach-doi-tra/" target="_blank" rel="noopener">chính sách đổi trả</a>. Hàng hoàn gửi về 279 Nguyễn Tri Phương, P. Diên Hồng, Q.10, TP.HCM.</p></details>
@@ -229,7 +228,7 @@
   </section>
 
   <!-- final CTA -->
-  <section class="sec final" data-bg="#2f3a17" aria-label="Kêu gọi mua hàng">
+  <section class="sec final" aria-label="Kêu gọi mua hàng">
     <div class="giant parallax" data-speed="-0.2" aria-hidden="true">RE-CRAFT</div>
     <h2 class="big center">Sẵn sàng sống<br><em>xanh có gu?</em></h2>
     <div class="cta-row center">
@@ -268,6 +267,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/config.js?v=20261204-2"></script>
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=section-nav-1" defer></script>
 </body>
 </html>

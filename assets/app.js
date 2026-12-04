@@ -523,21 +523,48 @@
   new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; heroVisible = e.intersectionRatio > .3; setSticky(); if (heroOn) restart(); else clearTimeout(timer); }, { threshold: [0, .3] }).observe(hero);
   new IntersectionObserver(([e]) => { coOn = e.isIntersecting; setSticky(); }, { threshold: .05 }).observe(coSec);
 
-  const secs = $$("main [data-bg]");
-  const bgObs = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      document.body.style.backgroundColor = en.target.dataset.bg;
-      document.body.classList.toggle("ink-dark", en.target.dataset.ink === "dark");
-    });
-  }, { rootMargin: "-50% 0px -50% 0px" });
-  secs.forEach(s => bgObs.observe(s));
+  const sectionNav = $(".section-nav");
+  const sectionLinks = $(".section-links", sectionNav);
+  const sectionLabel = $("#currentSection");
+  const sectionItems = $$("a[href^='#']", sectionLinks).map(link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1))
+  }));
+  let shownSection;
+  let navFrame;
 
-  const navLinks = $$(".pill-nav a");
-  const navObs = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id)); });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  ["san-pham", "kit-diy", "green-points", "chot-don"].forEach(id => navObs.observe(document.getElementById(id)));
+  function updateSectionNav() {
+    navFrame = undefined;
+    const guideLine = sectionNav.getBoundingClientRect().bottom + 24;
+    let current = sectionItems[0];
+    for (const item of sectionItems) {
+      if (item.section.getBoundingClientRect().top <= guideLine) current = item;
+    }
+    if (current === shownSection) return;
+    shownSection?.link.removeAttribute("aria-current");
+    sectionItems[0].link.removeAttribute("aria-current");
+    current.link.setAttribute("aria-current", "location");
+    sectionLabel.textContent = current.link.textContent.trim();
+    shownSection = current;
+
+    const linkBounds = current.link.getBoundingClientRect();
+    const menuBounds = sectionLinks.getBoundingClientRect();
+    if (linkBounds.left < menuBounds.left) {
+      sectionLinks.scrollLeft += linkBounds.left - menuBounds.left - 4;
+    } else if (linkBounds.right > menuBounds.right) {
+      sectionLinks.scrollLeft += linkBounds.right - menuBounds.right + 4;
+    }
+  }
+
+  function scheduleSectionNav() {
+    if (navFrame === undefined) navFrame = requestAnimationFrame(updateSectionNav);
+  }
+
+  addEventListener("scroll", scheduleSectionNav, { passive: true });
+  addEventListener("resize", scheduleSectionNav);
+  addEventListener("hashchange", scheduleSectionNav);
+  addEventListener("pageshow", scheduleSectionNav);
+  scheduleSectionNav();
 
   $$(".faq details").forEach(d => d.addEventListener("toggle", () => { if (d.open) track("faq_open", { q: d.querySelector("summary").textContent.slice(0, 40) }); }));
 
@@ -552,7 +579,7 @@
         gsap.to(o, { v: to, duration: 1.8, ease: "power3.out", onUpdate: () => { el.textContent = dec ? o.v.toFixed(dec).replace(".", ",") : Math.round(o.v); } }) });
     });
     ScrollTrigger.batch(".reveal", { start: "top 90%", once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .9, stagger: .1, ease: "power3.out", clearProps: "transform" }) });
-    gsap.utils.toArray(".sec-head .big, .stat, .step-list li, .gp-card, .promise-grid > div").forEach(el =>
+    gsap.utils.toArray(".stat, .step-list li, .gp-card, .promise-grid > div").forEach(el =>
       gsap.from(el, { y: 60, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
     $$(".parallax").forEach(el => {
       const sp = parseFloat(el.dataset.speed || -.2);
