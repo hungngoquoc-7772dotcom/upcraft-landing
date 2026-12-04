@@ -4,7 +4,7 @@
 window.UPC_CONFIG = {
   // 1) Microsoft Clarity – heatmap / scroll map / session recording
   //    Tạo project tại https://clarity.microsoft.com → Settings → Overview → Project ID
-  CLARITY_ID: "CLARITY_ID",
+  CLARITY_ID: "znuznm4ztk",
 
   // 2) Nơi nhận đơn từ form One Page Checkout. Hỗ trợ:
   //    - Formspree:      "https://formspree.io/f/xxxxabcd"
